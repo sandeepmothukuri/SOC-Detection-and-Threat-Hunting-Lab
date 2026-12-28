@@ -257,8 +257,10 @@ Invoke-WebRequest -Uri "https://download.sysinternals.com/files/Sysmon.zip" -Out
 Expand-Archive -Path "C:\Tools\Sysmon.zip" -DestinationPath "C:\Tools\Sysmon" -Force
 
 # 2. Install Sysmon using the lab configuration
-cd C:\Tools\Sysmon
-.\Sysmon64.exe -accepteula -i C:\Users\sande\Documents\AntiGravity\new repo\SOC-Detection-and-Threat-Hunting-Lab\setup\sysmon-config.xml
+# Run from the root of this repository.
+$config = (Resolve-Path -LiteralPath ".\setup\sysmon-config.xml" -ErrorAction Stop).Path
+& "C:\Tools\Sysmon\Sysmon64.exe" -accepteula -i "$config"
+if ($LASTEXITCODE -ne 0) { throw "Sysmon installation failed." }
 
 # 3. Verify running driver service
 Get-Service -Name "Sysmon64"
